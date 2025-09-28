@@ -1,0 +1,275 @@
+{
+  "configuration": {
+    "description": "Configuration",
+    "route": "#",
+    "module": "Configuration",
+    "submodules": {
+      "company information": { "route": "/configuration/company_information" },
+      "user management": { "route": "/configuration/user_management" },
+      "opening balance": { "route": "/configuration/opening_balance" },
+      "opening voucher": { "route": "/configuration/opening_voucher" },
+      "vendor coding": { "route": "/configuration/vendor_coding" },
+      "customer coding": { "route": "/configuration/customer_coding" },
+      "transport coding": { "route": "/configuration/transport_coding" },
+      "vehicle creater": { "route": "/configuration/vehicle_creater" },
+      "hospitality coding": { "route": "/configuration/hospitality_coding" },
+      "bank coding": { "route": "/configuration/bank_coding" },
+      "tank coding": { "route": "/configuration/tank_coding" },
+      "expense type coding": { "route": "/configuration/expense_type_coding" },
+      "month closing": { "route": "/configuration/month_closing" },
+      "month unclosing": { "route": "/configuration/month_unclosing" },
+      "upload customer master": { "route": "/configuration/upload_customer_master" },
+      "upload vendor master": { "route": "/configuration/upload_vendor_master" }
+    },
+    "qa": [
+      {
+        "question": "How do I manage company information and users?",
+        "answer": "You can manage company information and user accounts under the Configuration module. Use 'Company Information' for details and 'User Management' to add or modify users.",
+        "link": "/configuration/company_information"
+      },
+      {
+        "question": "Where can I set opening balances or vouchers?",
+        "answer": "Opening balances and vouchers can be set under 'Opening Balance' and 'Opening Voucher' sub-modules in Configuration.",
+        "link": "/configuration/opening_balance"
+      },
+      {
+        "question": "How to code vendors, customers, or banks?",
+        "answer": "Vendor, Customer, and Bank coding are available in Configuration under their respective sub-modules.",
+        "link": "/configuration/vendor_coding"
+      },
+      {
+        "question": "How to upload customer and vendor master data?",
+        "answer": "Use 'Upload Customer Master' and 'Upload Vendor Master' sub-modules to import master data.",
+        "link": "/configuration/upload_customer_master"
+      }
+    ]
+  },
+  "purchase": {
+    "description": "Purchase",
+    "route": "#",
+    "module": "Purchase",
+    "submodules": {
+      "purchase empty cylinder": { "route": "/purchase/empty_cylinder" },
+      "purchase contract": { "route": "/purchase/contract" },
+      "bulk purchase": { "route": "/purchase/bulk_purchase" },
+      "purchase order": { "route": "/purchase/order" },
+      "hospitality receive": { "route": "/purchase/hospitality_receive" }
+    },
+    "qa": [
+      {
+        "question": "How to create a purchase order or contract?",
+        "answer": "Purchase orders and contracts can be created under 'Purchase Order' and 'Purchase Contract' sub-modules.",
+        "link": "/purchase/order"
+      },
+      {
+        "question": "Where to record bulk purchase or empty cylinders?",
+        "answer": "Use 'Bulk Purchase' for large stock and 'Purchase Empty Cylinder' to record empty cylinders.",
+        "link": "/purchase/bulk_purchase"
+      },
+      {
+        "question": "How to receive hospitality items?",
+        "answer": "Hospitality items can be received under 'Hospitality Receive' sub-module in Purchase.",
+        "link": "/purchase/hospitality_receive"
+      }
+    ]
+  },
+  "lpg sale": {
+    "description": "LPG Sale",
+    "route": "#",
+    "module": "LPG Sale",
+    "submodules": {
+      "retail sale": { "route": "/lpg_sale/retail_sale" },
+      "bulk sale": { "route": "/lpg_sale/bulk_sale" },
+      "loss/grain": { "route": "/lpg_sale/loss_grain" }
+    },
+    "qa": [
+      {
+        "question": "How to record retail and bulk sales?",
+        "answer": "Retail and bulk LPG sales are recorded under 'Retail Sale' and 'Bulk Sale' sub-modules.",
+        "link": "/lpg_sale/retail_sale"
+      },
+      {
+        "question": "Where can I log LPG losses or grains?",
+        "answer": "Loss or grain adjustments can be made in 'Loss/Grain' sub-module of LPG Sale.",
+        "link": "/lpg_sale/loss_grain"
+      }
+    ]
+  },
+  "hospitality sale": {
+    "description": "Hospitality Sale",
+    "route": "#",
+    "module": "Hospitality Sale",
+    "submodules": {
+      "hospitality sale": { "route": "/hospitality_sale/sale" },
+      "hospitality stock transfer": { "route": "/hospitality_sale/stock_transfer" }
+    },
+    "qa": [
+      {
+        "question": "How to record hospitality sales?",
+        "answer": "Record all hospitality sales under 'Hospitality Sale' sub-module.",
+        "link": "/hospitality_sale/sale"
+      },
+      {
+        "question": "Where can I transfer hospitality stock?",
+        "answer": "Use 'Hospitality Stock Transfer' to move stock between locations.",
+        "link": "/hospitality_sale/stock_transfer"
+      }
+    ]
+  },
+  "sale other": {
+    "description": "Sale Other",
+    "route": "#",
+    "module": "Sale Other",
+    "submodules": {
+      "empty sale": { "route": "/sale_other/empty_sale" }
+    },
+    "qa": [
+      {
+        "question": "Where to record empty cylinder sales?",
+        "answer": "Record empty cylinder sales under 'Empty Sale' sub-module in Sale Other.",
+        "link": "/sale_other/empty_sale"
+      }
+    ]
+  },
+  "accounts": {
+    "description": "Accounts",
+    "route": "#",
+    "module": "Accounts",
+    "submodules": {
+      "chart of account": { "route": "/accounts/chart_of_account" },
+      "cash payment": { "route": "/accounts/cash_payment" },
+      "cash receipt": { "route": "/accounts/cash_receipt" },
+      "bank payment/receipt": { "route": "/accounts/bank_payment_receipt" },
+      "journal voucher": { "route": "/accounts/journal_voucher" }
+    },
+    "qa": [
+      {
+        "question": "How to view chart of accounts and ledgers?",
+        "answer": "View all accounts and ledgers under 'Chart of Account'.",
+        "link": "/accounts/chart_of_account"
+      },
+      {
+        "question": "Where can I record cash payments and receipts?",
+        "answer": "Use 'Cash Payment' and 'Cash Receipt' sub-modules.",
+        "link": "/accounts/cash_payment"
+      },
+      {
+        "question": "How to process bank payments and receipts?",
+        "answer": "Bank transactions are handled under 'Bank Payment/Receipt'.",
+        "link": "/accounts/bank_payment_receipt"  
+      },
+      {
+        "question": "How to create journal vouchers in ERP?",
+        "answer": "Use 'Journal Voucher' sub-module to record journal entries.",
+        "link": "/accounts/journal_voucher"
+      }
+    ]
+  },
+  "account reports": {
+    "description": "Account Reports",
+    "route": "#",
+    "module": "Account Reports",
+    "submodules": {
+      "chart of account report": { "route": "/account_reports/chart_of_account" },
+      "executive summary report": { "route": "/account_reports/executive_summary" },
+      "cash book": { "route": "/account_reports/cash_book" },
+      "general ledger": { "route": "/account_reports/general_ledger" },
+      "multiple ledger": { "route": "/account_reports/multiple_ledger" },
+      "unbalance transaction": { "route": "/account_reports/unbalance_transaction" },
+      "unbalance voucher": { "route": "/account_reports/unbalance_voucher" },
+      "transaction listing report": { "route": "/account_reports/transaction_listing" },
+      "balance sheet": { "route": "/account_reports/balance_sheet" },
+      "trial balance": { "route": "/account_reports/trial_balance" },
+      "group summary": { "route": "/account_reports/group_summary" },
+      "profit report with cylinder": { "route": "/account_reports/profit_report" }
+    },
+    "qa": [
+      {
+        "question": "How to generate account reports like cash book and ledger?",
+        "answer": "Use the respective report sub-modules under Account Reports.",
+        "link": "/account_reports/cash_book"
+      },
+      {
+        "question": "Where can I see trial balance and balance sheet?",
+        "answer": "Trial Balance and Balance Sheet reports are under Account Reports.",
+        "link": "/account_reports/trial_balance"
+      },
+      {
+        "question": "How to check unbalanced transactions and vouchers?",
+        "answer": "Unbalanced entries can be viewed in 'Unbalance Transaction' and 'Unbalance Voucher'.",
+        "link": "/account_reports/unbalance_transaction"
+      },
+      {
+        "question": "How to view profit reports including cylinder data?",
+        "answer": "Profit report with cylinder is available under 'Profit Report with Cylinder'.",
+        "link": "/account_reports/profit_report"
+      }
+    ]
+  },
+  "inventory reports": {
+    "description": "Inventory Reports",
+    "route": "#",
+    "module": "Inventory Reports",
+    "submodules": {
+      "purchase report": { "route": "/inventory_reports/purchase_report" },
+      "purchase summary report": { "route": "/inventory_reports/purchase_summary" },
+      "sale report": { "route": "/inventory_reports/sale_report" },
+      "one customer sale history": { "route": "/inventory_reports/customer_sale_history" },
+      "retail sale report": { "route": "/inventory_reports/retail_sale_report" },
+      "plant bulk sale report": { "route": "/inventory_reports/plant_bulk_sale" },
+      "loss grain report": { "route": "/inventory_reports/loss_grain" },
+      "plant activity report": { "route": "/inventory_reports/plant_activity" },
+      "stock report cylinders": { "route": "/inventory_reports/stock_cylinders" }
+    },
+    "qa": [
+      {
+        "question": "Where to view purchase and sales reports?",
+        "answer": "Purchase and sales reports are under Inventory Reports.",
+        "link": "/inventory_reports/purchase_report"
+      },
+      {
+        "question": "How to check retail and bulk sale summaries?",
+        "answer": "Retail and bulk sales can be checked under 'Retail Sale Report' and 'Plant Bulk Sale Report'.",
+        "link": "/inventory_reports/retail_sale_report"
+      },
+      {
+        "question": "Where can I track cylinder stock?",
+        "answer": "Use 'Stock Report Cylinders' sub-module to track cylinder inventory.",
+        "link": "/inventory_reports/stock_cylinders"
+      },
+      {
+        "question": "How to view customer sale history and plant activity reports?",
+        "answer": "Customer sale history and plant activity are available under their respective sub-modules.",
+        "link": "/inventory_reports/customer_sale_history"
+      }
+    ]
+  },
+  "database backup": {
+    "description": "Database Backup",
+    "route": "/database_backup",
+    "module": "Database Backup",
+    "submodules": {},
+    "qa": [
+      {
+        "question": "How to take database backup?",
+        "answer": "Go to Database Backup to create a new backup of the ERP database.",
+        "link": "/database_backup"
+      },
+      {
+        "question": "Where can I restore database backups?",
+        "answer": "Restoration is handled in the same Database Backup module.",
+        "link": "/database_backup"
+      },
+      {
+        "question": "How to schedule database backups?",
+        "answer": "Scheduling backups can be done in ERP settings under Database Backup.",
+        "link": "/database_backup"
+      },
+      {
+        "question": "How to verify backup integrity?",
+        "answer": "Check backup logs and verify files under Database Backup module.",
+        "link": "/database_backup"
+      }
+    ]
+  }
+}

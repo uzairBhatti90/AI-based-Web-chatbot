@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ERP AI Chatbot</title>
+
+<style>
+
+  body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; background: #f4f6f8; }
+
+  .chat-button { position: fixed; bottom: 20px; right: 20px; background: #3498db; color: white; border: none;
+    padding: 16px 18px; border-radius: 50%; cursor: pointer; font-size: 24px; box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+    z-index: 1000; transition: all 0.3s ease; }
+
+  .chat-button:hover { background: #2980b9; transform: scale(1.05); }
+
+  .chat-widget { position: fixed; bottom: 80px; right: 20px; width: 380px; max-height: 580px;
+    background: white; border-radius: 12px; border: 1px solid #ddd; box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    display: none; flex-direction: column; overflow: hidden; z-index: 1000; }
+
+  .chat-header { background: #2c3e50; color: white; padding: 14px; font-size: 16px; font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center; }
+
+  .chat-header button { background: transparent; border: none; color: white; font-size: 20px; cursor: pointer; }
+
+  .chatbox { flex: 1; padding: 14px; overflow-y: auto; background: #ecf0f1; display: flex; flex-direction: column; }
+
+  .message { margin: 8px 0; padding: 10px 14px; border-radius: 16px; max-width: 100%; font-size: 14px;
+    line-height: 1.5; word-wrap: break-word; animation: fadeIn 0.3s ease-in-out; }
+
+  .user { background: #3498db; color: white; margin-left: auto; border-bottom-right-radius: 4px; }
+
+  .bot { background: white; color: #2c3e50; margin-right: auto; border: 1px solid #dcdcdc; border-bottom-left-radius: 4px; }
+  
+  .timestamp { font-size: 10px; color: #7f8c8d; margin-top: 4px; text-align: right; }
+  
+  .input-area { display: flex; padding: 10px; border-top: 1px solid #ddd; background: white; flex-direction: column; }
+  
+  .input-controls { display: flex; margin-top: 6px; }
+  
+  input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 10px; font-size: 14px; outline: none; }
+  
+  button.send-btn { background: #3498db; color: white; border: none; padding: 10px 14px; border-radius: 10px; margin-left: 6px; cursor: pointer; font-size: 14px; font-weight: 500; transition: all 0.3s ease; }
+  
+  button.send-btn:hover { background: #2980b9; transform: scale(1.05); }
+  
+  .bot-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  
+  .bot-buttons button { padding: 6px 10px; font-size: 12px; border-radius: 12px; margin-top: 4px; border: none; background: #3498db; color: white; cursor: pointer; transition: all 0.4s ease; box-shadow: 0 3px 6px rgba(0,0,0,0.15); }
+  
+  .bot-buttons button:hover { background: #2980b9; transform: translateY(-2px); box-shadow: 0 6px 10px rgba(0,0,0,0.2); }
+  
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+</style>
+
+</head>
+
+<body>
+
+<button class="chat-button" onclick="toggleChat()">💬</button>
+
+<div class="chat-widget" id="chatWidget">
+
+  <div class="chat-header">
+    ERP AI Assistant
+    <button onclick="toggleChat()">✖</button>
+  </div>
+
+  <div class="chatbox" id="chatbox"></div>
+
+  <div class="input-area">
+    <div class="input-controls">
+      <input type="text" id="userInput" placeholder="Type your question..." onkeydown="if(event.key==='Enter'){sendMessage()}">
+      <button class="send-btn" onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+  
+  <div class="controls">
+    <button onclick="showAllModules()">📂 Show Modules</button>
+    <button onclick="showAllFAQs()">❓ Show FAQs</button>
+  </div>
+</div>
+
+<script>
+    
+let modulesData = [];
+let allFAQs = [];
+
+// Fetch modules & FAQs
+async function fetchModulesAndFAQs() {
+  try {
+    const res = await fetch("erp_routes.json");
+    const data = await res.json();
+    modulesData = Object.values(data);
+    allFAQs = modulesData.flatMap(m => m.qa || []);
+  } catch (e) {
+    console.error("Error fetching JSON:", e);
+  }
+}
+
+// Add bot message with optional feedback
+function addMessage(text, sender = "bot", withFeedback = false) {
+  const chatbox = document.getElementById("chatbox");
+  const msg = document.createElement("div");
+  msg.classList.add("message", sender);
+  msg.innerHTML = text;
+
+  if (sender === "bot" && withFeedback) {
+    const fbDiv = document.createElement("div");
+    fbDiv.classList.add("bot-buttons");
+    fbDiv.innerHTML = `
+      <button onclick="sendFeedback('👍', this)">👍</button>
+      <button onclick="sendFeedback('👎', this)">👎</button>
+    `;
+    msg.appendChild(fbDiv);
+  }
+
+  chatbox.appendChild(msg);
+  chatbox.scrollTop = chatbox.scrollHeight;
+}
+
+// Feedback handling
+function sendFeedback(feedback, btn) {
+  const parent = btn.parentElement.parentElement;
+  const answerText = parent.querySelector(".message") ? parent.querySelector(".message").innerText : parent.innerText;
+  const confirmation = feedback === "👍" ? "Thanks! Glad this was helpful." : "Sorry it wasn’t helpful. We’ll improve this answer.";
+  addMessage(confirmation, "bot");
+  btn.parentElement.remove(); // remove buttons after click
+  // Optional backend send
+  fetch("chat.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ feedback, answer: answerText })
+  }).catch(err => console.error(err));
+}
+
+// Display initial options
+function showInitialOptions() {
+  const chatbox = document.getElementById("chatbox");
+  chatbox.innerHTML = "";
+  let html = "Hello! 👋 I am your ERP AI Assistant.<br>Choose an option below:";
+  html += "<div class='bot-buttons'>";
+  html += `<button onclick="showRandomFAQs()">FAQs</button>`;
+  html += `<button onclick="showRandomModules()">Modules</button>`;
+  html += `<button onclick="showAllModules()">List Modules</button>`;
+  html += "</div>";
+  addMessage(html, "bot");
+}
+
+// Modules & Submodules
+function showAllModules() {
+  if (!modulesData.length) return addMessage("⚠️ No modules available.", "bot");
+  let html = "Here is the full list of modules:<div class='bot-buttons'>";
+  modulesData.forEach(m => {
+    html += `<button onclick="showSubmodules('${m.module}')">${m.module}</button>`;
+  });
+  html += "</div>";
+  addMessage(html, "bot");
+}
+
+function showSubmodules(moduleName) {
+  const module = modulesData.find(m => m.module === moduleName);
+  if (!module || !module.submodules) return addMessage(`⚠️ No submodules found for ${moduleName}.`, "bot");
+  let html = `📌 Submodules in <b>${moduleName}</b>:<div class='bot-buttons'>`;
+  Object.keys(module.submodules).forEach(sub => {
+    html += `<button onclick="showRoute('${moduleName}','${sub}')">${sub}</button>`;
+  });
+  html += `<button onclick="showAllModules()">⬅ Back to Modules</button></div>`;
+  addMessage(html, "bot");
+}
+
+function showRoute(moduleName, submoduleName) {
+  const module = modulesData.find(m => m.module === moduleName);
+  if (!module || !module.submodules) return addMessage(`⚠️ No route found for ${submoduleName}.`, "bot");
+  const route = module.submodules[submoduleName];
+  addMessage(`➡️ Route for <b>${submoduleName}</b>: <code>${route.route}</code>`, "bot", true);
+}
+
+// FAQs
+function showAllFAQs() {
+  if (!allFAQs.length) return addMessage("⚠️ No FAQs available.", "bot");
+  let html = "Here are the FAQs:<div class='bot-buttons'>";
+  allFAQs.forEach((faq,i) => {
+    html += `<button onclick="showFAQ(${i})">${faq.question}</button>`;
+  });
+  html += "</div>";
+  addMessage(html, "bot");
+}
+
+function showFAQ(index) {
+  const faq = allFAQs[index];
+  let html = `❓ <b>${faq.question}</b><br/>💡 ${faq.answer}`;
+  html += `<div class='bot-buttons'><button onclick="showAllFAQs()">⬅ Back to FAQs</button></div>`;
+  addMessage(html, "bot", true);
+}
+
+// Random Modules/FAQs
+function showRandomModules() {
+  if (!modulesData.length) return;
+  const shuffled = [...modulesData].sort(() => 0.5 - Math.random()).slice(0,3);
+  let html = "Here are some modules:<div class='bot-buttons'>";
+  shuffled.forEach(m => { html += `<button onclick="showSubmodules('${m.module}')">${m.module}</button>`; });
+  html += "</div>";
+  addMessage(html, "bot");
+}
+
+function showRandomFAQs() {
+  if (!allFAQs.length) return;
+  const shuffled = [...allFAQs].sort(() => 0.5 - Math.random()).slice(0,3);
+  let html = "Here are some FAQs:<div class='bot-buttons'>";
+  shuffled.forEach(faq => { html += `<button onclick="sendFAQ('${faq.question.replace(/'/g,"\\'")}')">${faq.question}</button>`; });
+  html += "</div>";
+  addMessage(html, "bot");
+}
+
+function sendFAQ(question) { sendMessage(question); }
+function sendModule(moduleName) { sendMessage(moduleName); }
+
+// Send message (user input)
+async function sendMessage(text = null) {
+    const input = document.getElementById("userInput");
+    const query = text || input.value.trim();
+    if (!query) return;
+
+    addMessage(query, "user");
+    input.value = "";
+
+    // 🔹 Exit/shutdown commands
+    if (["exit", "shutdown", "off"].includes(query.toLowerCase())) {
+        addMessage("🤖 Chatbot is shutting down. See you later!", "bot");
+        document.getElementById("chatWidget").style.display = "none";
+        return;
+    }
+
+    // Existing special commands
+    if (query.toLowerCase() === "modules") { showRandomModules(); return; }
+    if (query.toLowerCase() === "faqs") { showRandomFAQs(); return; }
+    if (query.toLowerCase() === "list of modules") { showAllModules(); return; }
+
+    // Backend message sending...
+    const chatbox = document.getElementById("chatbox");
+    const loading = document.createElement("div");
+    loading.classList.add("message", "bot");
+    loading.innerText = "Typing...";
+    chatbox.appendChild(loading);
+
+    try {
+        const res = await fetch("chat.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: query })
+        });
+        chatbox.removeChild(loading);
+        const data = await res.json();
+        if (data.response) addMessage(data.response, "bot", true);
+        else if (data.error) addMessage(`⚠️ ${data.error}`, "bot");
+    } catch (e) {
+        chatbox.removeChild(loading);
+        addMessage("⚠️ Unable to connect to server.", "bot");
+    }
+}
+
+// Toggle chat
+function toggleChat() {
+  const chat = document.getElementById("chatWidget");
+  if(chat.style.display==="flex") chat.style.display="none";
+  else { chat.style.display="flex"; fetchModulesAndFAQs().then(showInitialOptions); }
+}
+
+// Expose functions for buttons
+window.showSubmodules = showSubmodules;
+window.showRoute = showRoute;
+window.showAllModules = showAllModules;
+window.showRandomModules = showRandomModules;
+window.showRandomFAQs = showRandomFAQs;
+window.showAllFAQs = showAllFAQs;
+window.showFAQ = showFAQ;
+window.sendFAQ = sendFAQ;
+window.sendModule = sendModule;
+
+fetchModulesAndFAQs();
+</script>
+
+</body>
+</html>
